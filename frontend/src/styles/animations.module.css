@@ -1,0 +1,156 @@
+/* Number Counter Animation */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.counter {
+  animation: countUp 0.6s ease-out forwards;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Slide In From Left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slideInLeft {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+/* Slide In From Right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slideInRight {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* Scale Up Animation */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scaleUp {
+  animation: scaleUp 0.5s ease-out;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Hover Effects */
+.hoverLift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hoverLift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.hoverScale {
+  transition: transform 0.3s ease;
+}
+
+.hoverScale:hover {
+  transform: scale(1.05);
+}
+
+.hoverGlow {
+  transition: all 0.3s ease;
+}
+
+.hoverGlow:hover {
+  box-shadow: 0 0 20px rgba(25, 96, 163, 0.3);
+}
+
+/* Smooth Transitions */
+.smoothTransition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Button Animations */
+.buttonHover {
+  transition: all 0.2s ease;
+}
+
+.buttonHover:hover {
+  transform: translateY(-2px);
+}
+
+.buttonHover:active {
+  transform: translateY(0);
+}
+
+/* Form Input Focus Animation */
+.inputFocus {
+  transition: all 0.3s ease;
+}
+
+.inputFocus:focus {
+  transform: scale(1.02);
+}
+
+/* Stagger Animation */
+.staggerItem {
+  animation: fadeIn 0.5s ease-out backwards;
+}
+
+.staggerItem:nth-child(1) { animation-delay: 0.1s; }
+.staggerItem:nth-child(2) { animation-delay: 0.2s; }
+.staggerItem:nth-child(3) { animation-delay: 0.3s; }
+.staggerItem:nth-child(4) { animation-delay: 0.4s; }
+.staggerItem:nth-child(5) { animation-delay: 0.5s; }
+.staggerItem:nth-child(6) { animation-delay: 0.6s; }

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduPortal Enterprise - Student Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d6e3ff",
+                    "primary-fixed-dim": "#adc7f7",
+                    "primary": "#002045",
+                    "primary-container": "#1a365d",
+                    "inverse-surface": "#2d3133",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7fafc",
+                    "surface-container": "#ebeef0",
+                    "surface": "#f7fafc",
+                    "outline-variant": "#c4c6cf",
+                    "error": "#ba1a1a",
+                    "on-background": "#181c1e",
+                    "on-tertiary-fixed-variant": "#00497e",
+                    "tertiary": "#00213e",
+                    "secondary": "#1960a3",
+                    "background": "#f7fafc",
+                    "tertiary-fixed": "#d2e4ff",
+                    "secondary-container": "#7db6ff",
+                    "surface-container-high": "#e5e9eb",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#001d37",
+                    "on-secondary-container": "#00477f",
+                    "surface-container-low": "#f1f4f6",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#74777f",
+                    "surface-tint": "#455f88",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-surface-variant": "#43474e",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "on-secondary-fixed": "#001c38",
+                    "on-secondary-fixed-variant": "#004881",
+                    "tertiary-fixed-dim": "#9fcaff",
+                    "tertiary-container": "#003762",
+                    "on-surface": "#181c1e",
+                    "on-primary-container": "#86a0cd",
+                    "inverse-primary": "#adc7f7",
+                    "on-primary-fixed": "#001b3c",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d7dadc",
+                    "on-tertiary-container": "#58a2f0",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#eef1f3",
+                    "secondary-fixed-dim": "#a2c9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "64px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "container-max": "1440px",
+                    "base": "8px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "button": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- SideNavBar Component -->
+<aside class="hidden lg:flex flex-col h-full p-sm space-y-base fixed left-0 top-0 h-full w-[280px] bg-primary dark:bg-on-surface text-on-primary dark:text-inverse-on-surface shadow-xl z-50">
+<div class="px-md py-lg flex flex-col">
+<h1 class="font-headline-sm text-headline-sm font-black text-on-primary">Student Portal</h1>
+<p class="font-body-sm text-body-sm opacity-70">Management Suite</p>
+</div>
+<nav class="flex-1 space-y-1 px-sm">
+<a class="flex items-center gap-base px-md py-base text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-base px-md py-base text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps">My Courses</span>
+</a>
+<a class="flex items-center gap-base px-md py-base bg-secondary-container text-on-secondary-container font-bold rounded-lg border-l-4 border-on-secondary-container scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-caps text-label-caps">Enrollments</span>
+</a>
+<a class="flex items-center gap-base px-md py-base text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps">Academic Records</span>
+</a>
+<a class="flex items-center gap-base px-md py-base text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</nav>
+<div class="mt-auto px-md py-lg border-t border-on-primary/10 space-y-md">
+<button class="w-full bg-secondary-container text-on-secondary-container font-button py-sm rounded-lg hover:opacity-90 transition-opacity">
+                Enroll Now
+            </button>
+<div class="space-y-sm">
+<a class="flex items-center gap-base text-on-primary/70 hover:text-on-primary" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+<a class="flex items-center gap-base text-on-primary/70 hover:text-on-primary" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[280px] flex flex-col min-h-screen">
+<!-- TopAppBar Component -->
+<header class="sticky top-0 z-40 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary shadow-sm border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-on-primary">EduPortal Enterprise</span>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="text-on-primary-container/80 font-medium hover:text-on-primary-container" href="#">Courses</a>
+<a class="text-on-primary-container/80 font-medium hover:text-on-primary-container" href="#">About</a>
+<a class="text-on-primary-container/80 font-medium hover:text-on-primary-container" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-primary-container/60" data-icon="search">search</span>
+<input class="bg-primary/10 border-none rounded-full pl-xl pr-md py-xs text-body-sm focus:ring-2 focus:ring-on-primary-container placeholder:text-on-primary-container/50 text-on-primary-container" placeholder="Global Search..." type="text"/>
+</div>
+<button class="font-button text-on-primary-container/80 hover:text-on-primary-container px-md py-xs">Login</button>
+<button class="font-button bg-primary-fixed text-on-primary-fixed px-md py-xs rounded-full hover:opacity-90">Register</button>
+</div>
+</div>
+</header>
+<div class="p-gutter max-w-container-max mx-auto w-full space-y-lg">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex text-on-surface-variant font-body-sm mb-sm">
+<ol class="flex items-center space-x-2">
+<li><a class="hover:text-primary transition-colors" href="#">Portal</a></li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span></li>
+<li class="text-primary font-bold">Enrollments</li>
+</ol>
+</nav>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-md border-t-4 border-primary shadow-[0_2px_4px_rgba(26,54,93,0.05)] rounded-lg flex items-center justify-between hover:shadow-[0_10px_15px_rgba(26,54,93,0.1)] transition-all">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">TOTAL STUDENTS</p>
+<h2 class="font-display text-headline-lg text-primary">12,842</h2>
+<p class="text-green-600 font-body-sm flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+                            +5.2% from last term
+                        </p>
+</div>
+<div class="bg-primary-fixed p-sm rounded-full text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="groups">groups</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest p-md border-t-4 border-primary shadow-[0_2px_4px_rgba(26,54,93,0.05)] rounded-lg flex items-center justify-between hover:shadow-[0_10px_15px_rgba(26,54,93,0.1)] transition-all">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">ACTIVE COURSES</p>
+<h2 class="font-display text-headline-lg text-primary">486</h2>
+<p class="text-on-surface-variant font-body-sm flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                            24 New this week
+                        </p>
+</div>
+<div class="bg-primary-fixed p-sm rounded-full text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="menu_book">menu_book</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-md border-t-4 border-primary shadow-[0_2px_4px_rgba(26,54,93,0.05)] rounded-lg flex items-center justify-between hover:shadow-[0_10px_15px_rgba(26,54,93,0.1)] transition-all">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">RECENT ENROLLMENTS</p>
+<h2 class="font-display text-headline-lg text-primary">1,402</h2>
+<p class="text-primary font-body-sm flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+                            Processing 42 pending
+                        </p>
+</div>
+<div class="bg-primary-fixed p-sm rounded-full text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="person_add">person_add</span>
+</div>
+</div>
+</section>
+<!-- Main Management Table Section -->
+<section class="bg-surface-container-lowest rounded-lg shadow-[0_2px_4px_rgba(26,54,93,0.05)] overflow-hidden border border-outline-variant">
+<div class="p-md flex flex-col md:flex-row md:items-center justify-between gap-md border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-primary">Student Management</h3>
+<div class="flex items-center gap-sm flex-wrap">
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-xl pr-md py-base border border-outline-variant rounded-lg text-body-sm focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Search students..." type="text"/>
+</div>
+<div class="flex items-center gap-base">
+<button class="flex items-center gap-xs bg-surface-container-low border border-outline-variant px-md py-base rounded-lg font-button text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                                Filter
+                            </button>
+<button class="flex items-center gap-xs bg-primary text-on-primary px-md py-base rounded-lg font-button hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                                Add Student
+                            </button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-md py-base font-label-caps text-label-caps text-on-surface-variant">Name</th>
+<th class="px-md py-base font-label-caps text-label-caps text-on-surface-variant">ID</th>
+<th class="px-md py-base font-label-caps text-label-caps text-on-surface-variant">Course</th>
+<th class="px-md py-base font-label-caps text-label-caps text-on-surface-variant">Status</th>
+<th class="px-md py-base font-label-caps text-label-caps text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional headshot of a female university student with a confident smile, set against a blurred academic building background. The lighting is bright and natural, reflecting an institutional and clean light-mode aesthetic with a palette of deep blues and crisp whites. The mood is aspirational and organized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAusvKCw8bDCL3Zyi6_SKzPxY5ek-dckzfELkq6gmt9MbRc57l3RzOEUsVFFWUrP-Ky44BG9FPAGejIqKU3dBkbAduGLAy4_096unwjit7NYjorGaCRPisAPt2L3xtFhrGEsgArT4uCkDvcShrx-sb7KlWefmUjvcpnoi76O97vp8dwwLntpuDX9uNoo6-XiqHeLWNwiWl0uoJuyAhUIbSKJBd2XwrpwaoPCq57CSf1YiVIOSofWx64NFiN4DgJWypYyJ6lE0t5g4U"/>
+<div>
+<p class="font-headline-sm text-body-md text-primary font-bold">Elena Rodriguez</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">elena.r@eduportal.com</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">EDU-2024-0891</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">Advanced Theoretical Physics</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-green-100 text-green-800 text-[12px] font-bold">
+                                        Enrolled
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="p-xs text-primary hover:bg-primary-fixed rounded-lg transition-colors" title="View Profile">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" title="Edit">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-xs text-error hover:bg-error-container rounded-lg transition-colors" title="Delete">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional portrait of a male student looking forward with focus, wearing a dark navy sweater. The background is a minimalist studio setting with soft high-key lighting that emphasizes a corporate and efficient atmosphere. The aesthetic matches a high-stakes educational portal with deep navy and gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRaU1u8wM5i1ZIPLFXaouXylBTTbIyBQlHEkpCwwEHQlBnEeTZfq6y4vGzoa1JGY7CiP5HlXHW6DIet4li1fgl2VQo20yT_ODiXwuQL89UDBQFBwSqyO9WtbFpEWawTbGUbCQcpWTY9gvy814eiNrPP9MQs5Y1jvnTZhl27P-tzp8CQRavlimKT1SfvgHuAumoPdvivDPXWCBYjn4FblwXsFR4jaS8aZH289IXWY8XoRaQGFPht1PrkZoiqXke4aogXrKfdYK_DGg"/>
+<div>
+<p class="font-headline-sm text-body-md text-primary font-bold">Marcus Chen</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">m.chen@eduportal.com</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">EDU-2024-1102</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">Computer Science 101</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-yellow-100 text-yellow-800 text-[12px] font-bold">
+                                        Pending
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="p-xs text-primary hover:bg-primary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-xs text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-md py-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center font-bold">JB</div>
+<div>
+<p class="font-headline-sm text-body-md text-primary font-bold">Julianne Baker</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">j.baker@eduportal.com</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">EDU-2024-0045</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">International Relations</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-blue-100 text-blue-800 text-[12px] font-bold">
+                                        Graduated
+                                    </span>
+</td>
+<td class="px-md py-md text-right">
+<div class="flex items-center justify-end gap-xs">
+<button class="p-xs text-primary hover:bg-primary-fixed rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-xs text-error hover:bg-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-md bg-surface-container-low border-t border-outline-variant flex flex-col md:flex-row items-center justify-between gap-md">
+<p class="font-body-sm text-on-surface-variant">Showing 1 to 3 of 12,842 students</p>
+<nav class="flex items-center gap-xs">
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant hover:bg-surface-container-high disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high text-on-surface">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high text-on-surface">3</button>
+<span class="px-xs text-on-surface-variant">...</span>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high text-on-surface">428</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</nav>
+</div>
+</section>
+</div>
+<!-- Footer Component -->
+<footer class="w-full mt-auto bg-surface-container-highest dark:bg-surface-dim border-t border-outline-variant">
+<div class="w-full py-lg px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto">
+<div class="flex flex-col gap-xs mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed">EduPortal Enterprise</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 EduPortal Enterprise. Empowering Academic Excellence.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Campus Map</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar Component (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden flex justify-around items-center h-xl pb-safe border-t border-outline-variant bg-surface dark:bg-surface-container shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold py-2 scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-[10px]">Courses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-caps text-[10px]">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</a>
+</nav>
+<!-- Modal: Student Profile View (Visible for demonstration) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-md bg-on-background/20 backdrop-blur-sm">
+<div class="bg-surface-container-lowest w-full max-w-4xl max-h-[921px] overflow-hidden rounded-xl shadow-2xl flex flex-col border border-outline-variant">
+<!-- Modal Header -->
+<div class="p-md bg-primary-container text-on-primary flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md">Student Profile Details</h2>
+<button class="p-xs hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Modal Content -->
+<div class="flex-1 overflow-y-auto p-lg grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Left Sidebar: Basic Info -->
+<div class="md:col-span-4 space-y-md">
+<div class="flex flex-col items-center text-center p-md bg-surface-container-low rounded-lg">
+<img class="w-32 h-32 rounded-full object-cover border-4 border-primary shadow-lg mb-md" data-alt="A detailed close-up portrait of a female university student with warm lighting, capturing a studious and professional demeanor. The setting is a bright library with blurred bookshelves, maintaining an academic authority. The color palette focuses on deep navy blue and soft neutral tones for a premium enterprise feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5yPYp7Ze1tcjm00tA5q55U_AV-H1i3xFB9Tdq_IDV_l8r87wFPs5WmItnXTF4h_3Gr0V1sN2-Rmzy2y7ZA-Kvgo_ryE3iOKfv7bTOpxJ6bilZGBGyNZTepwZvQricPq0Wp_pejw9S5Rw4RRsgo930JwSmt57fITsgyk-7uHDnxrKi1fVLUaK-v2ZgwAmLFv6xQOzSC1DyeitCUirfZUB9Ti0MJ1lUkYZibLbY5r5_1qeM776HnKwY4taFlKropW7Q7MZS-t6ml9M"/>
+<h3 class="font-headline-md text-primary">Elena Rodriguez</h3>
+<p class="font-label-caps text-label-caps text-secondary mb-sm">Undergraduate Student</p>
+<span class="inline-flex items-center px-md py-xs rounded-full bg-green-100 text-green-800 text-[12px] font-bold uppercase">Active Status</span>
+</div>
+<div class="space-y-sm">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant border-b border-outline-variant pb-xs">CONTACT INFORMATION</h4>
+<div class="flex items-center gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+                            elena.r@eduportal.com
+                        </div>
+<div class="flex items-center gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary" data-icon="call">call</span>
+                            +1 (555) 234-8901
+                        </div>
+<div class="flex items-center gap-sm text-body-sm">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                            San Francisco, CA
+                        </div>
+</div>
+</div>
+<!-- Right Content: Academic History -->
+<div class="md:col-span-8 space-y-lg">
+<div>
+<h4 class="font-headline-sm text-primary mb-md">Academic Performance</h4>
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-lg">
+<p class="font-label-caps text-label-caps text-on-surface-variant">CUMULATIVE GPA</p>
+<p class="text-headline-lg font-display text-primary">3.92</p>
+</div>
+<div class="p-md bg-surface-container-low border border-outline-variant rounded-lg">
+<p class="font-label-caps text-label-caps text-on-surface-variant">TOTAL CREDITS</p>
+<p class="text-headline-lg font-display text-primary">112 / 120</p>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-headline-sm text-primary mb-md">Enrollment History</h4>
+<div class="space-y-base">
+<div class="p-sm flex items-center justify-between border-l-4 border-primary bg-surface-container-low rounded-r-lg">
+<div>
+<p class="font-button text-primary">Advanced Theoretical Physics</p>
+<p class="text-body-sm text-on-surface-variant">Spring 2024 • Professor H. Vance</p>
+</div>
+<span class="font-headline-sm text-primary">A</span>
+</div>
+<div class="p-sm flex items-center justify-between border-l-4 border-outline-variant bg-surface-container-low/50 rounded-r-lg opacity-70">
+<div>
+<p class="font-button text-on-surface">Quantum Mechanics I</p>
+<p class="text-body-sm text-on-surface-variant">Fall 2023 • Professor A. Smith</p>
+</div>
+<span class="font-headline-sm text-on-surface">A-</span>
+</div>
+<div class="p-sm flex items-center justify-between border-l-4 border-outline-variant bg-surface-container-low/50 rounded-r-lg opacity-70">
+<div>
+<p class="font-button text-on-surface">Calculus IV: Multivariable</p>
+<p class="text-body-sm text-on-surface-variant">Spring 2023 • Professor L. Zhang</p>
+</div>
+<span class="font-headline-sm text-on-surface">B+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-md bg-surface-container-high border-t border-outline-variant flex justify-end gap-sm">
+<button class="px-md py-base font-button text-on-surface hover:bg-on-surface/10 rounded-lg">Generate Transcript</button>
+<button class="px-md py-base font-button bg-primary text-on-primary rounded-lg hover:opacity-90">Edit Student Record</button>
+</div>
+</div>
+</div>
+</body></html>

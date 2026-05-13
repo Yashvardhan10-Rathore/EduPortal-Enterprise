@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#d2e4ff",
+                    "primary-fixed": "#d6e3ff",
+                    "inverse-on-surface": "#eef1f3",
+                    "tertiary-fixed-dim": "#9fcaff",
+                    "on-surface": "#181c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#58a2f0",
+                    "secondary": "#1960a3",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001b3c",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e5e9eb",
+                    "surface-tint": "#455f88",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d7dadc",
+                    "tertiary-container": "#003762",
+                    "surface": "#f7fafc",
+                    "surface-container": "#ebeef0",
+                    "background": "#f7fafc",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#d3e4ff",
+                    "on-secondary-container": "#00477f",
+                    "primary": "#002045",
+                    "secondary-container": "#7db6ff",
+                    "surface-container-low": "#f1f4f6",
+                    "on-error-container": "#93000a",
+                    "on-background": "#181c1e",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#adc7f7",
+                    "on-primary-container": "#86a0cd",
+                    "surface-bright": "#f7fafc",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-fixed-variant": "#00497e",
+                    "on-surface-variant": "#43474e",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#004881",
+                    "inverse-primary": "#adc7f7",
+                    "outline-variant": "#c4c6cf",
+                    "on-tertiary-fixed": "#001d37",
+                    "tertiary": "#00213e",
+                    "outline": "#74777f",
+                    "secondary-fixed-dim": "#a2c9ff",
+                    "on-secondary-fixed": "#001c38",
+                    "primary-container": "#1a365d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "lg": "40px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7fafc;
+            color: #181c1e;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-primary-container dark:bg-primary border-b border-outline-variant dark:border-outline shadow-sm sticky top-0 z-[60]">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-primary-container dark:text-on-primary">
+                EduPortal Enterprise
+            </div>
+<nav class="hidden md:flex items-center space-x-lg">
+<a class="text-on-primary-container/80 font-medium hover:text-on-primary-container transition-colors duration-200" href="#">Courses</a>
+<a class="text-on-primary-container font-bold border-b-2 border-on-primary-container pb-1" href="#">About</a>
+<a class="text-on-primary-container/80 font-medium hover:text-on-primary-container transition-colors duration-200" href="#">Contact</a>
+</nav>
+<div class="flex items-center space-x-sm">
+<button class="px-md py-xs font-button text-button text-on-primary-container/80 hover:bg-primary/10 transition-colors duration-200">Login</button>
+<button class="px-md py-sm bg-secondary text-on-secondary font-button text-button rounded-lg hover:opacity-90 transition-all">Register</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-container-max mx-auto w-full">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] sticky top-[72px] w-[280px] p-sm space-y-base bg-primary dark:bg-on-surface shadow-xl text-on-primary dark:text-inverse-on-surface">
+<div class="px-md py-lg border-b border-on-primary/10">
+<div class="font-headline-sm text-headline-sm font-black text-on-primary">Student Portal</div>
+<div class="font-body-sm text-body-sm opacity-70">Management Suite</div>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto pt-base">
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps">My Courses</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-caps text-label-caps">Enrollments</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps">Academic Records</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="help">help</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</nav>
+<div class="p-md space-y-xs border-t border-on-primary/10">
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+<a class="flex items-center px-md py-sm text-on-primary/70 hover:bg-on-primary/10 hover:text-on-primary rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 w-full p-gutter md:p-xl overflow-hidden">
+<!-- Hero / Mission Section -->
+<section class="mb-xl relative overflow-hidden bg-primary-container rounded-xl p-lg md:p-xl flex flex-col md:flex-row items-center gap-lg">
+<div class="flex-1 z-10 text-on-primary">
+<nav class="flex mb-base text-on-primary-container font-label-caps text-label-caps uppercase tracking-widest">
+<span>About EduPortal</span>
+</nav>
+<h1 class="font-display text-display mb-sm leading-tight text-on-primary">Our Mission</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl">
+                        EduPortal Enterprise is committed to bridging the gap between traditional academic excellence and modern technological advancement. We provide institutional infrastructures that empower students and administrators to achieve peak operational efficiency and academic mastery through clear, data-driven pathways.
+                    </p>
+</div>
+<div class="flex-1 w-full h-64 md:h-auto rounded-lg overflow-hidden shadow-xl border border-white/10">
+<img alt="Academic Building" class="w-full h-full object-cover" data-alt="A wide-angle, low-perspective shot of a grand, modern university library featuring floor-to-ceiling glass windows and white architectural columns. The lighting is bright and airy, capturing a high-key academic morning. Students are seen in soft-focus silhouettes working at wooden desks, creating an atmosphere of institutional focus and professional study. The color palette is dominated by clean whites, cool grays, and the deep blue of a clear sky reflected in the glass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxP8gLH9SKKdq8mtECYMcaHxEWXlQaKerCBOUP56Hw5DtwnsD_xkmrtzRWPKgrbbeT-zXQKSCHwB7iVLKNP1x7S_wIoOzh54hkiQUlzoW05W1r64vN3EwO2jyXCQXKNNBxMaAI9m1SiveOKc-SyiFEqb9C0HxonupBfbyW2C93Ay3JiAS9ne8sejjxf3l5aF0O7spmslzgvEZF6NGPC84kkQgmC7KetHtE3VGmYsUBNpWhqF-GhX6zUYmSbe7pYmnhMUQwLppNzVc"/>
+</div>
+</section>
+<!-- Institutional Values (Asymmetric Grid) -->
+<section class="mb-xl">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Institutional Values</h2>
+<div class="w-20 h-1 bg-secondary mt-xs rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Value 1 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-md">
+<span class="material-symbols-outlined" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm">Integrity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">We uphold the highest ethical standards in our academic data management, ensuring transparency and accountability for every record.</p>
+</div>
+<!-- Value 2 (Taller/Featured) -->
+<div class="bg-primary text-on-primary p-lg rounded-xl shadow-xl md:row-span-1 border-t-4 border-secondary">
+<div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center text-on-secondary mb-md">
+<span class="material-symbols-outlined" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-on-primary">Innovation</h3>
+<p class="font-body-md text-body-md opacity-90">Embracing the future of educational technology through predictive analytics and seamless user journeys that reduce administrative friction.</p>
+</div>
+<!-- Value 3 -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container mb-md">
+<span class="material-symbols-outlined" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-sm">Community</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fostering collaboration between faculty, staff, and students to build a cohesive environment for professional growth.</p>
+</div>
+</div>
+</section>
+<!-- Leadership Team (Bento Style) -->
+<section class="mb-xl">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Our Leadership</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-xs">Guided by veterans of academic administration and pioneers in educational software architecture.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<!-- Profile 1 (Featured) -->
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="h-64 overflow-hidden">
+<img alt="Dr. Aris Thorne" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A professional portrait of a male educator in his late 50s with distinguished grey hair, wearing a navy blue tailored suit. He is standing in a brightly lit academic hall with blurred mahogany bookshelves in the background. The lighting is soft and corporate, conveying authority and wisdom. The image uses a clean, high-contrast style that aligns with a prestigious institutional brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMDqH7WqMljt3GxM4Mj0Si2avFPk0hiEScmP_IgedtkVFO4RTAR5PAzPqv2oMgo-qVgH9f_99JKtYfYGi6eqAfQKWzbodS7Qu1gAU9OP3ut8dIQO8MwEhAvO9kK1kLgAXKN2LIQusHJoCkKVEDrt5LX6SrZXNK791kSw_5f1XYQ90yU13HOq8dJuZAE4x_mqa3BWeCFALWYBzsRsR0hQTDSH0CqJu6q86wBJNVvlo8GmhC6DYwpv-ucUXGrtdf-Vr6TxF8ekJzB1Q"/>
+</div>
+<div class="p-lg flex-1 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs">Chancellor &amp; Founder</span>
+<h3 class="font-headline-md text-headline-md mb-sm">Dr. Aris Thorne</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">With over three decades of university administration experience, Dr. Thorne leads our vision for a unified academic portal.</p>
+</div>
+</div>
+<!-- Profile 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="h-40 overflow-hidden">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" data-alt="A crisp, high-resolution headshot of a woman in her 40s with a warm but professional expression, wearing a charcoal blazer. The background is a minimalist, white-walled office space with soft ambient window lighting. The style is modern corporate, emphasizing competence and approachability. Her pose is confident, positioned slightly off-center for a dynamic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-rS45LCMNKQ1i2e3BTjiHxwtRs7GGb_3jQsfwZUkLDqHJYHf2WKQqXMCINTMh4RpdUW5jVmhEVpWloe_IjSdCxQIgBnHivAEy__vZA86uTHoYBumSk-UikMjIvWFGviLCsERQ1j6-fBgUO9pDcAdRsKNwb50qmQ-KgL2E8W29Ac5fVoEtGD_g1o6j_OrprnQfN58X7dyfIa1bOiNgyw0lyb1hr0gqCriGD8NAhx9naL8FZP9Qkj37kCvShLgF8w3A1d20yyiM6hk"/>
+</div>
+<div class="p-md">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs">Chief Operations Officer</span>
+<h4 class="font-headline-sm text-headline-sm">Sarah Jenkins</h4>
+</div>
+</div>
+<!-- Profile 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="h-40 overflow-hidden">
+<img alt="Marcus Lee" class="w-full h-full object-cover" data-alt="A portrait of a male technology professional in his 30s, wearing a simple black polo shirt. He has a focused expression, set against a background of high-tech server racks with subtle blue glowing lights. The photography style is sharp and modern, with a shallow depth of field and professional studio lighting that highlights his facial features and technical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAppHPMrIcvyJmQsJagWeDLG9rQHGDxSBm_qtEBU27ccTFN2V7uTz4NDPUsLAolQ8nKThgYhngDX0Cw2gYxcdaRtMWXGj-lkkCnCl4SvBw3B5groDzjMwfDTq2CIPokFYn08Or6iUfMejuDs1LrI-7VCndKJASSF8FCaorIY_rptnZskC9pumdys8vnQjIWXGmG8I1RPvPKsjCeBD5UT0E6wUt8lW6e_zGCWA79M0o3b0c-oX-FgJfsXIDGwnIKrG4sW3tFt5LuxrI"/>
+</div>
+<div class="p-md">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs">Chief Technology Officer</span>
+<h4 class="font-headline-sm text-headline-sm">Marcus Lee</h4>
+</div>
+</div>
+<!-- Profile 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="h-40 overflow-hidden">
+<img alt="Dr. Elena Rossi" class="w-full h-full object-cover" data-alt="A professional portrait of a woman in her 40s wearing glasses and a teal blouse, standing in front of an abstract glass mural. The lighting is bright and natural, casting soft shadows. She looks confident and intelligent. The overall aesthetic is one of modern academic sophistication, clean lines, and professional clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0O2oynzIYwweHdx--OfeFn84blL21duSiPQvJwzCHMHW-BT0cERxv8iF1nKKo-8bzrCJrlZ3icI2tCpNLc3DbLfPLTRc34rgtdGrKTrnO0JjwoI_nqIdzvS7F1EcEGRMG0LYb06iE5Scqzrq-hIq3wzVwd4H9A3ijk8WspoSXzhvTkkvs46F9bijMc7abt_EIoNhxgRZjk-anaH5X8I9FfoY63jxP7VoLKV2skS3PRxU4mV22-TeIyJRgGha3HaMDLjufHL-iUYw"/>
+</div>
+<div class="p-md">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs">Dean of Academics</span>
+<h4 class="font-headline-sm text-headline-sm">Dr. Elena Rossi</h4>
+</div>
+</div>
+<!-- Profile 5 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col">
+<div class="h-40 overflow-hidden">
+<img alt="David Chen" class="w-full h-full object-cover" data-alt="A clean, professional headshot of an Asian man in his early 40s wearing a light grey sweater and white button-down shirt. The setting is a minimalist library with soft, out-of-focus book spines. The lighting is warm and inviting, highlighting a friendly yet authoritative demeanor. The image follows a high-quality editorial style consistent with academic publications." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL0D0QpcunItGF26pzIxFe-bcVpB5BJUzQN0Bm96yCXTjX9Wrd0kqCM4IlZVHTOoDHEwnxLYYPQPWPIeO-n8uygIt51nJnQc7bRlpiCPctZMNxqwCU2YYF73i0uWWX2rI42aLk71MZzIpg-tHeFSIYBSlIa2nO9Gp2rQ7Mge4LEX0GQNzmDZ4H0eXssIw-sg1JZJ8romet86AgQp_P0iRQD-g0KAW516RmFE0AkZ07T5eeX2srhJQ14jV4pBWfp_1qqhrV74oYdV8"/>
+</div>
+<div class="p-md">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-xs">Head of Product</span>
+<h4 class="font-headline-sm text-headline-sm">David Chen</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-dim border-t border-outline-variant mt-auto">
+<div class="w-full py-lg px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed mb-xs">EduPortal Enterprise</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface">© 2024 EduPortal Enterprise. Empowering Academic Excellence.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Campus Map</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden flex justify-around items-center h-xl pb-safe border-t border-outline-variant bg-surface dark:bg-surface-container shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold py-2 scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-caps text-[10px]">Courses</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-caps text-[10px]">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant py-2 active:bg-surface-container-high transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</button>
+</nav>
+</body></html>
